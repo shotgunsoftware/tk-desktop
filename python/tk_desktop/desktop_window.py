@@ -1753,7 +1753,9 @@ class DesktopWindow(SystrayWindow):
 
             try:
                 os.environ["SHOTGUN_DESKTOP_CURRENT_USER"] = (
-                    sgtk.authentication.serialize_user(engine.get_current_user())
+                    sgtk.authentication.serialize_user(
+                        engine.get_current_user(), use_json=True
+                    )
                 )
                 engine.execute_hook(
                     "hook_launch_python",
